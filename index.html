@@ -1094,7 +1094,6 @@ const Sons = (cx, saida) => {
   const tom = (t, f, p, q, f2 = f, pan = 0, at = .003) => { const o = cx.createOscillator(), g = cx.createGain(); o.frequency.setValueAtTime(f, t); if (f2 !== f) o.frequency.exponentialRampToValueAtTime(f2, t + q * .7); env(g, t, p, at, q); o.connect(g); sai(g, pan); o.start(t); o.stop(t + at + q + .05); };
   const ar = (t, f, Q, p, at, q, f2 = f, pan = 0, tipo = 'bandpass') => { const s = cx.createBufferSource(), b = cx.createBiquadFilter(), g = cx.createGain(); s.buffer = ru; s.loop = true; b.type = tipo; b.Q.value = Q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(f2, t + at + q); env(g, t, p, at, q); s.connect(b); b.connect(g); sai(g, pan); s.start(t, Math.random()); s.stop(t + at + q + .05); };
   const S = {
-    roca: (t, pan) => { ar(t, hum(1250, .15), .8, v(.016, .024), .014, v(.04, .06), hum(800, .15), pan); },
     madeira: (t, pan) => { const f = hum(212, .09); tom(t, f, v(.15, .2), .085, f * .72, pan, .002); tom(t, f * 2.74, .035, .035, f * 2.6, pan, .001); ar(t, hum(1900, .15), 1.4, .07, .001, .018, 1200, pan); },
     papel: (t, pan) => { ar(t, hum(1100, .15), .7, v(.05, .07), v(.05, .08), .15, hum(3600, .15), pan); ar(t + v(.09, .13), hum(2900, .15), .8, v(.03, .05), .03, .14, hum(1300, .15), pan); tom(t + v(.17, .21), hum(150), .05, .06, 110, pan); },
     kalimba: (t, pan, n = 0) => { const f = hum([392, 440, 523.25, 587.33, 659.25, 783.99][n % 6], .003); tom(t, f, v(.1, .13), .85, f, pan, .004); tom(t, f * 2.01, .022, .4, f * 2.01, pan); tom(t, f * 5.4, .016, .07, f * 5.4, pan, .001); ar(t, 1500, 1, .035, .001, .02, 900, pan); },
@@ -1115,7 +1114,7 @@ const Sons = (cx, saida) => {
 };
 (() => {
   const bt = document.querySelector('#som'), AC = window.AudioContext || window.webkitAudioContext; if (!AC) { bt.hidden = true; return; }
-  let on = true, cx, S, ult = 0, nota = 0, abriu = false, tocou = 0; const visto = new Set(); try { on = localStorage.getItem('som') !== '0'; } catch {}
+  let on = true, cx, S, nota = 0, abriu = false, tocou = 0; const visto = new Set(); try { on = localStorage.getItem('som') !== '0'; } catch {}
   const pinta = () => bt.setAttribute('aria-pressed', on); pinta();
   const abre = () => { if (abriu || !on || !cx || cx.state !== 'running') return; abriu = true; tocou = performance.now(); S.inicio(cx.currentTime + .03); };
   const pronto = () => { if (!cx) { cx = new AC(); S = Sons(cx, cx.destination); cx.onstatechange = abre; } if (cx.state === 'suspended') cx.resume().catch(() => {}); abre(); };
@@ -1125,7 +1124,6 @@ const Sons = (cx, saida) => {
   bt.addEventListener('click', e => { on = !on; pinta(); try { localStorage.setItem('som', on ? '1' : '0'); } catch {} if (on) { pronto(); toca('kalimba', e, 3); } else if (cx) { cx.onstatechange = null; cx.close(); cx = null; } });
   document.addEventListener('click', e => { if (!on) return; const a = e.target.closest('a,button,summary,.chips label'); if (!a || a === bt || a.closest('.chips') && e.target.tagName === 'INPUT') return; pronto();
     if (a.closest('.chips')) toca('kalimba', e, nota++ * 2 + (nota % 3)); else if (a.matches('.btn')) toca('convite', e); else if (a.matches('#fecha,#sai') || a.closest('.vh') && a.tagName === 'BUTTON') toca('fecha', e); else if (a.matches('.seta,[data-open],#abre')) toca('papel', e); else toca('madeira', e); }, true);
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointerover', e => { const a = e.target.closest('a,button,summary,.chips label,.fer i'); if (!a || a.contains(e.relatedTarget)) return; const t = performance.now(); if (t - ult < 140) return; ult = t; toca('roca', e); }, { passive: true });
   addEventListener('paisagem', e => { const n = e.detail; if (visto.has(n)) return; visto.add(n); toca(n === 3 ? 'sino' : 'vento'); });
 })();
 </script>
