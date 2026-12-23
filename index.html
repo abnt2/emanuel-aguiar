@@ -579,6 +579,17 @@ summary{padding:21px 0}details p{padding-bottom:34px}
 .noite{box-shadow:0 0 70px 4px rgba(246,248,253,0.57)}
 .pais[data-c=muralha]{--op:.32;bottom:9svh}
 @media(max-width:900px){.halo2{right:auto;left:50%;translate:-50% 0;bottom:auto;top:calc(112px + 37vw - var(--A)*.1)}.balcao::before,.pensa::before{inset:-4% -10% 0}.pensa{position:relative}.pais[data-c=muralha]{bottom:4svh}}
+
+/* ===== polimento ===== */
+.pais{transition:opacity 1.1s ease}.calma .pais.on{opacity:calc(var(--op,.2)*.42)}
+.idx small,.obra small,footer small,.ficha,.ficha2{font-size:16px}.uso small{font-size:16px}
+@media(min-width:901px){
+  .cmp th,.cmp td{font-size:clamp(17px,1.32vw,23px)}.cmp thead>tr>*{font-size:clamp(20px,1.6vw,27px)}.cmp .me{font-size:clamp(21px,2.15vw,37px)}.cmp thead .me{font-size:clamp(34px,4.2vw,70px)}
+  .serv p,.serv li,.steps p,.lista p{font-size:clamp(17px,1.32vw,23px)}
+  .idx small{font-size:clamp(16px,1.25vw,21px)}
+}
+@media(min-width:901px){.servs>.serv:first-child{overflow:clip;padding-bottom:0;align-items:start}.servs>.serv:first-child .m3{margin-bottom:-24%}}
+.serv li,.steps p,.cmp th,.cmp td,.lista p,.idx small{color:#465061}.cmp .me,.cmp thead>tr>*{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -594,7 +605,7 @@ summary{padding:21px 0}details p{padding-bottom:34px}
 <section class="hero" id="inicio">
   <div class="cena" aria-hidden="true"><i class="halo2" aria-hidden="true"></i><div class="aro"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="196"/><path d="M262 14A196 196 0 0 1 388 140"/><path class="t" d="M12 200H-26M374 288l30 18"/><circle class="p" cx="262" cy="14" r="4"/><circle class="p" cx="388" cy="140" r="4"/></svg></div></div>
   <p class="olho">Designer freelancer, Brasil</p>
-  <p class="vert" aria-hidden="true">Branding, social media e motion</p>
+  
   <h1 aria-label="Recuse o comum"><span class="l1" aria-hidden="true">Recuse</span><span class="l2" aria-hidden="true">o comum</span></h1>
   <picture class="eu"><img src="assets/eu/capa-2.webp" width="1100" height="1526" fetchpriority="high" alt="Emanuel Aguiar de suéter azul e braços cruzados, olhando para a câmera"></picture>
   <dl class="ficha2"><div><dt>Você fala</dt><dd>direto comigo</dd></div><div><dt>Eu entrego</dt><dd>feed, stories e anúncio</dd></div></dl>
@@ -619,7 +630,7 @@ summary{padding:21px 0}details p{padding-bottom:34px}
       <h2>Glowi Up</h2>
       <div>
         <p>Lançamento de uma creatina 3 em 1, com colágeno e BCAA. O pote é o protagonista e o rosa da marca ocupa tudo.</p>
-        <button class="fil" data-open="0">Ver as 16 peças</button>
+        <button class="fil" data-open="0">Ver as 27 peças</button>
       </div>
     </div>
     <div class="rows" id="rows"></div>
@@ -778,7 +789,7 @@ const BE = 'https://www.behance.net/gallery/';
 /* põe a capa (e o carrossel dela, se houver) na frente */
 const frente = (l, n, q = 1) => [...l.slice(n - 1, n - 1 + q), ...l.slice(0, n - 1), ...l.slice(n - 1 + q)];
 const works = [
-  { t: 'Creatina Glowi Up', s: 'Lançamento, carrosséis e stories', i: seq('bh', 'glowi', 16), b: BE + '233699253/LANCAMENTO-CREATINA-GLOWI-UP' },
+  { t: 'Creatina Glowi Up', s: 'Lançamento, carrosséis e stories', i: [...seq('bh', 'glowi', 16), ...pf('glowi', 11)], b: BE + '233699253/LANCAMENTO-CREATINA-GLOWI-UP' },
   { t: 'Truque de Mestre', s: 'Carrossel sobre ancoragem de preço', i: seq('bh', 'mestre', 8), b: BE + '229347703/Carrossel-Jogada-de-Mestre' },
   { t: 'Thermo Rage', s: 'Manipulação de imagem, Rage Labz', i: seq('bh', 'rage', 1), b: BE + '207881127/manipulacao-Thermal-Rage-Termogenico-da-Rage-Labz' },
   { t: 'Glowi Up', s: 'Carrossel, lançamento de creatina', i: pf('glowi', 11) },
@@ -841,7 +852,7 @@ const PAREDE = [20, ...works.keys()].filter((n, i) => !i || n >= ARCO && n < 19)
 $('#parede').insertAdjacentHTML('beforeend', PAREDE.map(n => works[n]).map((p, i) => `<button class="obra" data-open="${PAREDE[i]}" style="--h:${MED[i][0]}svh;--dy:${MED[i][1]}svh" aria-label="${p.t}, ${p.s}. Abrir ${p.i.length} peças"><span class="quadro"><img src="${p.i[0]}" width="763" height="954" alt="" loading="lazy" draggable="false"></span><span class="leg"><b>${p.t}</b><small>${p.s}</small></span></button>`).join('') + '<a class="obra vaga" href="#contato" style="--h:66svh"><span class="quadro">Este lugar está livre</span><span class="leg"><b>Sua marca</b><small>Pedir orçamento</small></span></a>');
 
 /* índice */
-$('#idx').innerHTML = works.slice(3, ARCO).map((p, i) => `<li><button data-open="${i + 3}"><b>${p.t}</b><small>${p.s}</small><img src="${p.i[0]}" alt="" loading="lazy"></button></li>`).join('');
+$('#idx').innerHTML = works.slice(3, ARCO).map((p, i) => i === 0 || i === 3 ? '' : `<li><button data-open="${i + 3}"><b>${p.t}</b><small>${p.s}</small><img src="${p.i[0]}" alt="" loading="lazy"></button></li>`).join('');
 
 /* anatomia: o foco anda pela peça */
 const peca = $('#peca'), pts = $$('#pts button');
@@ -920,7 +931,7 @@ if (!reduce) {
   if (!reduce) { const im = b.firstChild; liga(() => topo(b), .8, .12, p => { im.style.transform = p < 1 ? `translateY(${((1 - sai(p)) * 100).toFixed(2)}%)` : ''; }); } }
 if (!reduce) {
   /* a capa se desmonta em camadas quando a página sobe */
-  { const c = [['.hero .eu img', 0, 7, .1], ['.aro', 0, 16, -.16]].map(([s, x, y, k]) => [$(s), x, y, k]), t = ['.olho', '.nota', '.ficha2', '.redes', '.vert'].map(s => $(s));
+  { const c = [['.hero .eu img', 0, 7, .1], ['.aro', 0, 16, -.16]].map(([s, x, y, k]) => [$(s), x, y, k]), t = ['.olho', '.nota', '.ficha2', '.redes'].map(s => $(s));
     liga(() => 0, 0, -.95, p => { c.forEach(([e, x, y, k]) => { e.style.scale = (1 + p * k).toFixed(4); if (e !== c[0][0]) e.style.marginBottom = ''; e.style.rotate = ''; }); c[1][0].style.opacity = (1 - p * .7).toFixed(3); t.forEach((e, i) => { e.style.opacity = p ? lim(1 - p * (1.5 + i * .25)).toFixed(3) : ''; }); }); }
   /* cartazes crescem até ocupar a tela */
   casos.forEach((c, i) => liga(yCaso(i), 1, .12, p => { c.style.scale = p < 1 ? (.86 + mola(p) * .14).toFixed(4) : ''; }));
@@ -1075,10 +1086,11 @@ if (fine && !reduce) {
 /* paisagem de fundo: troca com a seção que está no meio da tela */
 (() => {
   const im = [...document.querySelectorAll('.pais')], mapa = [['#inicio', 0], ['#saude', 1], ['#por-que', 2], ['#metodo', 3]].map(([s, n]) => [document.querySelector(s), n]);
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = -1, id = 0;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = -1, id = 0; const fundo = document.querySelector('#fundo'), textos = [...document.querySelectorAll('#idx,.cmp,.lista,.steps')];
   const carrega = n => { const e = im[n]; if (e && !e.src) e.src = 'assets/fundo/' + e.dataset.c + '.webp'; };
   const ve = () => { id = 0; let n = 0, el = mapa[0][0]; for (const [s, k] of mapa) if (s.getBoundingClientRect().top < innerHeight * .55) { n = k; el = s; }
     if (n !== at) { carrega(n); carrega(n + 1); im.forEach((e, k) => e.classList.toggle('on', k === n)); if (at >= 0) dispatchEvent(new CustomEvent('paisagem', { detail: n })); at = n; }
+    fundo.classList.toggle('calma', textos.some(e => { const b = e.getBoundingClientRect(); return b.top < innerHeight * .72 && b.bottom > innerHeight * .3; }));
     if (!calmo) im[n].style.setProperty('--py2', Math.max(-10, 46 + el.getBoundingClientRect().top * .022).toFixed(1)); };
   addEventListener('scroll', () => { if (!id) id = requestAnimationFrame(ve); }, { passive: true }); addEventListener('resize', ve); ve();
 })();
